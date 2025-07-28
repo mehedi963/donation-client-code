@@ -3,9 +3,10 @@ import toast from 'react-hot-toast';
 import { Link, NavLink } from 'react-router';
 import useAxiosSecure from '../../../hooks/useAxiosSecure';
 import useAuth from '../../../hooks/useAuth';
+import { BsFillHouseDoorFill } from 'react-icons/bs';
 
 const DonorWelcome = () => {
-     const { user } = useAuth();
+  const { user } = useAuth();
   const axiosSecure = useAxiosSecure();
   const [requests, setRequests] = useState([]);
 
@@ -16,7 +17,7 @@ const DonorWelcome = () => {
   }, [axiosSecure]);
 
 
-    const updateStatus = async (id, status) => {
+  const updateStatus = async (id, status) => {
     try {
       await axiosSecure.put(`/requests/${id}/status`, { status });
       toast.success(`Request marked as ${status}`);
@@ -40,20 +41,31 @@ const DonorWelcome = () => {
     }
   };
 
-    return (
-        
-             <div className="p-4">
-      <h2 className="text-xl font-bold mb-2">
-        Welcome, {user?.displayName || 'Donor'}!
-      </h2>
+  return (
+
+    <div className="p-4">
+
+      <div className='relative flex flex-col justify-center bg-clip-border rounded-xl bg-amber-200 text-gray-700 shadow-lg'>
+        <div
+          className={`bg-clip-border mx-4 rounded-xl overflow-hidden bg-gradient-to-tr shadow-lg absolute -mt-4 grid h-16 w-16 place-items-center from-pink-600 to-pink-400 text-white shadow-pink-500/40`}
+        >
+          <BsFillHouseDoorFill className='w-6 h-6 text-white' />
+        </div>
+        <div className='p-4 text-center'>
+          <p className='block antialiased font-sans text-4xl leading-normal font-semibold text-blue-gray-600 '>
+            Welcome, {user?.displayName || 'Donor'}!
+          </p>
+
+        </div>
+      </div>
 
       {requests.length > 0 && (
         <div>
-          <h3 className="text-lg font-semibold mb-2">Your Recent Donation Requests</h3>
+          <h3 className="text-lg font-semibold py-6 text-center my-4  rounded-xl text-gray-700 shadow-lg">Your Recent Donation Requests</h3>
           <div className="overflow-x-auto">
-            <table className="table table-zebra w-full">
-              <thead>
-                <tr>
+            <table className="table table-zebra border-2 w-full">
+              <thead >
+                <tr >
                   <th>Recipient</th>
                   <th>Location</th>
                   <th>Date</th>
@@ -64,7 +76,7 @@ const DonorWelcome = () => {
                   <th>Actions</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className='border-2'>
                 {requests.map(req => (
                   <tr key={req._id}>
                     <td>{req.recipientName}</td>
@@ -113,7 +125,7 @@ const DonorWelcome = () => {
     </div>
   );
 };
-       
+
 
 
 export default DonorWelcome;
