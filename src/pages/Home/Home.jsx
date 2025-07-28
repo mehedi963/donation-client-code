@@ -8,7 +8,7 @@ import Plants from '../../components/Home/Plants'
 const Home = () => {
   return (
     <div>
-     <section >
+     <section className='mt-4.5' >
        <Banner></Banner>
      </section>
      <section >
