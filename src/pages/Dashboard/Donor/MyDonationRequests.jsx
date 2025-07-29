@@ -114,13 +114,13 @@ const MyDonationRequests = () => {
                     {req.status === 'inprogress' && (
                       <>
                         <button
-                          className="text-green-600"
+                          className="text-green-600 btn"
                           onClick={() => handleStatusChange(req._id, 'done')}
                         >
                           Done
                         </button>
                         <button
-                          className="text-red-600"
+                          className="text-red-600 btn"
                           onClick={() => handleStatusChange(req._id, 'canceled')}
                         >
                           Cancel
@@ -129,19 +129,19 @@ const MyDonationRequests = () => {
                     )}
                     <NavLink to={`/dashboard/edit-donation/${req._id}`}>
                       <button
-                      className="text-blue-600"                     
+                      className="text-blue-600 btn"                     
                     >
                       Edit
                     </button>
                     </NavLink>
                     <button
-                      className="text-red-600"
+                      className="text-red-600 btn"
                       onClick={() => handleDelete(req._id)}
                     >
                       Delete
                     </button>
                     <NavLink to={`/dashboard/view-donation/${req._id}`}>
-                      <button
+                      <button className='btn'
                     >
                       View
                     </button>
