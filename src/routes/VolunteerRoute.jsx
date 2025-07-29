@@ -2,13 +2,14 @@ import { Navigate,  } from 'react-router'
 import LoadingSpinner from '../components/Shared/LoadingSpinner'
 import userRole from '../hooks/userRole'
 
-const volunteerRoute = ({ children }) => {
+
+const VolunteerRoute = ({ children }) => {
   
   const [role, isRoleLoading] = userRole()
   
   if (isRoleLoading) return <LoadingSpinner />
-  if (role === 'seller') return children
+  if (role === 'volunteer') return children
   return <Navigate to='/'  />
 }
 
-export default volunteerRoute
+export default VolunteerRoute

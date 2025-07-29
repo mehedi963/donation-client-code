@@ -24,8 +24,9 @@ import AddBlog from '../pages/Dashboard/Admin/AddBlog'
 import SearchDonor from '../components/Home/SearchDonar'
 import DonationDetails from '../pages/DonationDetails/DonationDetails'
 import BlogsDetails from '../components/Home/BlogsDetails'
-
-
+import AdminRoute from '../routes/AdminRoute'
+import Volunteer from '../routes/VolunteerRoute'
+import VolunteerRoute from '../routes/VolunteerRoute'
 
 export const router = createBrowserRouter([
   {
@@ -85,29 +86,37 @@ export const router = createBrowserRouter([
       
       {
         path: 'all-users',
-        element: (<PrivateRoute><AllUsers></AllUsers></PrivateRoute>),
+        element: (
+        <PrivateRoute>
+          <AdminRoute>
+          <AllUsers></AllUsers>
+          </AdminRoute>
+          </PrivateRoute>
+      ),
       },
       {
         path: 'all-blood-donation-request',
         element : (
           <PrivateRoute>
-            <BloodDonationRequest></BloodDonationRequest>
+                    
+              <BloodDonationRequest></BloodDonationRequest>           
+            
           </PrivateRoute>
         ),
       },
       {
         path: 'statistic',
         element : (
-          <PrivateRoute>
-            <Statistics></Statistics>
+          <PrivateRoute>          
+            <Statistics></Statistics>        
           </PrivateRoute>
         ),
       },
       {
         path: 'content-management',
         element: (
-          <PrivateRoute>
-           <ContentManagement></ContentManagement>
+          <PrivateRoute>    
+            <ContentManagement></ContentManagement>
           </PrivateRoute>
         ),
       },
@@ -115,7 +124,9 @@ export const router = createBrowserRouter([
         path: 'add-blog',
         element: (
           <PrivateRoute>
-           <AddBlog></AddBlog>
+           <AdminRoute>
+            <AddBlog></AddBlog>
+           </AdminRoute>
           </PrivateRoute>
         ),
       },
