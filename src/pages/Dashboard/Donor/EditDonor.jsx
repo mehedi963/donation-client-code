@@ -132,7 +132,7 @@ console.log(formData);
         </div>
         
 
-        {/* Blood Group */}
+        {/* Status */}
           <div>
             <label className='block mb-2 text-sm'>Status</label>
             <select name='status' value={formData.status} onChange={handleChange} required className='w-full px-3 py-2 border rounded-md bg-gray-200'>
@@ -192,7 +192,7 @@ console.log(formData);
         </div> 
 
         <div>
-          <label className="label">Contact Number</label>              
+          <label className="label">Why do you need blood</label>              
         <textarea
           name="whyNeedBlood"
           value={formData.whyNeedBlood}

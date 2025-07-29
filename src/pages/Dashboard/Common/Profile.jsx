@@ -5,6 +5,7 @@ import useRole from '../../../hooks/userRole'
 import LoadingSpinner from '../../../components/Shared/LoadingSpinner'
 import { useEffect, useState } from 'react'
 import useAxiosSecure from '../../../hooks/useAxiosSecure'
+import toast from 'react-hot-toast'
 
 const Profile = () => {
   const { user } = useAuth()
@@ -13,6 +14,31 @@ const Profile = () => {
   const [userData, setUserData] = useState([])
   const [isEditing, setIsEditing] = useState(false)
   const [formData, setFormData] = useState({})
+const [districts, setDistricts] = useState([])
+      const [upazilasData, setUpazilasData] = useState([])
+
+
+      // Load districts & upazilas from public folder
+      useEffect(() => {
+        fetch('/districts.json')
+          .then(res => res.json())
+          .then(data => {
+            console.log(data);
+            const distData = data.find(item => item.name === 'districts' && item.type === 'table')?.data || []
+            console.log(distData);
+            setDistricts(distData)
+          })
+    
+        fetch('/upazilas.json')
+          .then(res => res.json())
+          .then(data => {
+            const upazilaTable = data.find(item => item.name === 'upazilas' && item.type === 'table')
+            const upazilaData = upazilaTable?.data || []
+            console.log(upazilaData);
+            setUpazilasData(upazilaData)
+          })
+      }, [])
+
 
   useEffect(() => {
     if (user?.email) {
@@ -29,6 +55,7 @@ const Profile = () => {
     const { name, value } = e.target
     setFormData(prev => ({ ...prev, [name]: value }))
   }
+   
 
   const handleEdit = () => setIsEditing(true)
 
@@ -41,6 +68,7 @@ const Profile = () => {
         upazila: formData.upazila,
         bloodGroup: formData.bloodGroup,
       })
+      toast.success("Profile data to be updated")
       setUserData(formData)
       setIsEditing(false)
     } catch (err) {
@@ -117,6 +145,7 @@ const Profile = () => {
 
 
       <form className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
         <div>
           <label className="block text-sm font-medium">Name</label>
           <input
@@ -127,6 +156,7 @@ const Profile = () => {
             className="w-full border px-3 py-2 rounded"
           />
         </div>
+
         <div>
           <label className="block text-sm font-medium">Email</label>
           <input
@@ -135,6 +165,7 @@ const Profile = () => {
             className="w-full border px-3 py-2 rounded bg-gray-100 cursor-not-allowed"
           />
         </div>
+
         <div>
           <label className="block text-sm font-medium">Avatar URL</label>
           <input
@@ -145,36 +176,39 @@ const Profile = () => {
             className="w-full border px-3 py-2 rounded"
           />
         </div>
+
+        {/* Blood Group */}
+          <div>
+            <label className='block mb-2 text-sm'>Blood Group</label>
+            <select name='bloodGroup' value={formData.bloodGroup}  disabled={!isEditing} onChange={handleChange} required className='w-full px-3 py-2 border rounded-md bg-gray-200'>
+              <option value=''>Select Blood Group</option>
+              {['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map((bg) => (
+                <option key={bg} value={bg}>{bg}</option>
+              ))}
+            </select>
+          </div>
+
+         {/* District & Upazila */}
         <div>
-          <label className="block text-sm font-medium">Blood Group</label>
-          <input
-            name="bloodGroup"
-            value={formData.bloodGroup || ''}
-            onChange={handleChange}
-            disabled={!isEditing}
-            className="w-full border px-3 py-2 rounded"
-          />
+          <label className="label">Recipient District</label>
+          <select name="district"  value={formData.recipientDistrict} onChange={handleChange}  disabled={!isEditing}  className="select select-bordered w-full" required>
+            <option value="">Select District</option>
+            {districts.map((d) => (
+              <option key={d.id} value={d.name}>{d.name}</option>
+            ))}
+          </select>
         </div>
+
         <div>
-          <label className="block text-sm font-medium">District</label>
-          <input
-            name="district"
-            value={formData.district || ''}
-            onChange={handleChange}
-            disabled={!isEditing}
-            className="w-full border px-3 py-2 rounded"
-          />
+          <label className="label">Recipient Upazila</label>
+          <select name="upazila" value={formData.recipientUpazila}  disabled={!isEditing} onChange={handleChange}    className="select select-bordered w-full" required>
+            <option value="">Select Upazila</option>
+            {upazilasData.map((u) => (
+              <option key={u.id} value={u.name}>{u.name}</option>
+            ))}
+          </select>
         </div>
-        <div>
-          <label className="block text-sm font-medium">Upazila</label>
-          <input
-            name="upazila"
-            value={formData.upazila || ''}
-            onChange={handleChange}
-            disabled={!isEditing}
-            className="w-full border px-3 py-2 rounded"
-          />
-        </div>
+
         <div className="md:col-span-2">
           <label className="block text-sm font-medium">Role</label>
           <input
