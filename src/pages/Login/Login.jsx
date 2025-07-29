@@ -24,7 +24,7 @@ const Login = () => {
       //User Login
       //update user
       const result = await signIn(email, password)
-      console.log(result);
+      //console.log(result);
       const userData = {
         name: result?.user?.displayName,
         email: result?.user?.email,

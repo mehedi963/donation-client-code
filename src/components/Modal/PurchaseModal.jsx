@@ -6,7 +6,7 @@ import axios from 'axios';
 
 const PurchaseModal = ({ closeModal, isOpen, donationId, refresh }) => {
   const { user } = useAuth();
-  console.log(donationId);
+ 
 
    const handleConfirm = async () => {
     try {

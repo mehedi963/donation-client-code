@@ -18,7 +18,7 @@ const userRole = () => {
         }
     })
 
-    console.log(role, isRoleLoading);
+   //console.log(role, isRoleLoading);
 
 
     return [role?.role, isRoleLoading]

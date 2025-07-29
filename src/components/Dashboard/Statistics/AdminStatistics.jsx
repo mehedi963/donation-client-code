@@ -17,7 +17,7 @@ const AdminStatistics = () => {
       .catch(err => console.error(err));
   }, [axiosSecure]);
 
-  console.log(stats);
+  // console.log(stats);
 
   return (
     <div>

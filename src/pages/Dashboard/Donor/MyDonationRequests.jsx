@@ -24,7 +24,7 @@ const MyDonationRequests = () => {
     fetchRequests();
   }, [filter, axiosSecure]);
 
-  console.log(requests);
+  //console.log(requests);
 
   const handleDelete = async (id) => {
     const confirmDelete = confirm('Are you sure you want to delete this request?');

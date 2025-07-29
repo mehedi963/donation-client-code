@@ -10,7 +10,7 @@ const Blogs = () => {
             .then(res => setBlogs(res.data))
             .catch(err => console.error(err));
     }, []);
-    console.log(blogs);
+    //(blogs);
 
     return (
         <div className='mt-12'>

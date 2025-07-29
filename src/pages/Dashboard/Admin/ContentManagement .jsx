@@ -12,10 +12,10 @@ const ContentManagement = () => {
 
   const fetchBlogs = async () => {
     const { data } = await axiosSecure(`/blogs?status=${filter}`);
-    console.log(data);
+    //console.log(data);
     setBlogs(data);
   };
-console.log(blogs);
+//console.log(blogs);
   useEffect(() => {
     fetchBlogs();
   }, [filter]);

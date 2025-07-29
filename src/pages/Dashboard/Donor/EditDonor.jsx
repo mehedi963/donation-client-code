@@ -22,7 +22,7 @@ const EditDonor = () => {
     };
     fetchRequest();
   }, [id, axiosSecure]);
-console.log(formData);
+
 
 
   const handleChange = (e) => {
@@ -41,9 +41,9 @@ console.log(formData);
       fetch('/districts.json')
         .then(res => res.json())
         .then(data => {
-          console.log(data);
+          
           const distData = data.find(item => item.name === 'districts' && item.type === 'table')?.data || []
-          console.log(distData);
+         
           setDistricts(distData)
         })
   
@@ -52,7 +52,7 @@ console.log(formData);
         .then(data => {
           const upazilaTable = data.find(item => item.name === 'upazilas' && item.type === 'table')
           const upazilaData = upazilaTable?.data || []
-          console.log(upazilaData);
+         
           setUpazilasData(upazilaData)
         })
     }, [])

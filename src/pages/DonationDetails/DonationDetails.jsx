@@ -32,7 +32,7 @@ const fetchRequest = async () => {
   }, [id]);
 
 
-  console.log(request,id);
+  //console.log(request,id);
   const { bloodGroup, donationDate, donationTime, fullAddress, hospitalName, recipientDistrict, recipientName, recipientUpazila, status, requestMessage, _id } = request
   return (
     <Container>

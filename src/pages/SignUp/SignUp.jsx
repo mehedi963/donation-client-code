@@ -21,9 +21,9 @@ const SignUp = () => {
     fetch('/districts.json')
       .then(res => res.json())
       .then(data => {
-        console.log(data);
+       
         const distData = data.find(item => item.name === 'districts' && item.type === 'table')?.data || []
-        console.log(distData);
+       
         setDistricts(distData)
       })
 
@@ -32,7 +32,7 @@ const SignUp = () => {
       .then(data => {
         const upazilaTable = data.find(item => item.name === 'upazilas' && item.type === 'table')
         const upazilaData = upazilaTable?.data || []
-        console.log(upazilaData);
+       
         setUpazilasData(upazilaData)
       })
   }, [])
@@ -90,7 +90,7 @@ const SignUp = () => {
         name,
        uploadImage,
       )
-      console.log(result)
+     // console.log(result)
 
       const userData = {
         name,
@@ -104,7 +104,7 @@ const SignUp = () => {
         role: 'donor',
         status: 'active',
       }
-      console.log(userData);
+      //console.log(userData);
       await saveUserDB(userData)
       navigate('/')
       toast.success('Signup Successful')

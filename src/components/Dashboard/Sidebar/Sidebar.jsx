@@ -16,7 +16,7 @@ const Sidebar = () => {
   const { logOut } = useAuth()
   const [isActive, setActive] = useState(false)
    const [role,isRoleLoading] = useRole()
-  console.log(role);
+  // console.log(role);
   // Sidebar Responsive Handler
   const handleToggle = () => {
     setActive(!isActive)
