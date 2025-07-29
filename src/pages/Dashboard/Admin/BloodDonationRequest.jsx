@@ -40,10 +40,10 @@ const BloodDonationRequest = () => {
     }
   };
 
-if(isRoleLoading) return <LoadingSpinner></LoadingSpinner>
+
  const handleStatusChange = async (id, newStatus) => {
     try {
-      const res = await axiosSecure.put(`/donation-requests/${id}/status`, {
+      const res = await axiosSecure.put(`/requests/${id}/status`, {
         status: newStatus,
       });
 
@@ -62,7 +62,7 @@ if(isRoleLoading) return <LoadingSpinner></LoadingSpinner>
   };
 
   
-
+if(isRoleLoading) return <LoadingSpinner></LoadingSpinner>
  return (
     <>
       <div className='container mx-auto px-4 sm:px-8'>
@@ -131,13 +131,13 @@ if(isRoleLoading) return <LoadingSpinner></LoadingSpinner>
                     {req.status === 'inprogress' && (
                       <>
                         <button
-                          className="text-green-600"
+                          className="btn  text-green-600"
                           onClick={() => handleStatusChange(req._id, 'done')}
                         >
                           Done
                         </button>
                         <button
-                          className="text-red-600"
+                          className="btn  text-red-600"
                           onClick={() => handleStatusChange(req._id, 'canceled')}
                         >
                           Cancel
@@ -145,12 +145,12 @@ if(isRoleLoading) return <LoadingSpinner></LoadingSpinner>
                       </>
                     )}
                     <NavLink to={`/dashboard/edit-donation/${req._id}`}>
-                      <button className="text-blue-600">Edit</button>
+                      <button className="text-blue-600 btn ">Edit</button>
                     </NavLink>
 
                     {
                       role === 'admin' && <button
-                      className="text-red-600"
+                      className="text-red-600 btn "
                       onClick={() => handleDelete(req._id)}
                     >
                       Delete
@@ -158,7 +158,7 @@ if(isRoleLoading) return <LoadingSpinner></LoadingSpinner>
                     }
                     {
                       role === 'admin' && <NavLink to={`/dashboard/view-donation/${req._id}`}>
-                      <button>View</button>
+                      <button className='btn '>View</button>
                     </NavLink>
                     }
                     
