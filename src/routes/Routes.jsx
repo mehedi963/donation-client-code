@@ -97,10 +97,8 @@ export const router = createBrowserRouter([
       {
         path: 'all-blood-donation-request',
         element : (
-          <PrivateRoute>
-                    
-              <BloodDonationRequest></BloodDonationRequest>           
-            
+          <PrivateRoute>            
+              <BloodDonationRequest></BloodDonationRequest>              
           </PrivateRoute>
         ),
       },

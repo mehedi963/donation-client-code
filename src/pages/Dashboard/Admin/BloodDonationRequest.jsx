@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import UserDataRow from '../../../components/Dashboard/TableRows/UserDataRow';
 import useAxiosSecure from '../../../hooks/useAxiosSecure';
-import { NavLink } from 'react-router';
+import { Navigate, NavLink,  } from 'react-router';
 import userRole from '../../../hooks/userRole';
 import LoadingSpinner from '../../../components/Shared/LoadingSpinner';
 
@@ -11,6 +11,9 @@ const BloodDonationRequest = () => {
   const [requests, setRequests] = useState([]);
   const [filter, setFilter] = useState('all');
 
+ if (isRoleLoading) return <LoadingSpinner />;
+  if (role !== 'admin' && role !== 'volunteer') return <Navigate to="/" replace />;
+  
   useEffect(() => {
     const fetchRequests = async () => {
       try {
