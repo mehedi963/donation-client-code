@@ -90,7 +90,7 @@ const SignUp = () => {
         name,
        uploadImage,
       )
-     // console.log(result)
+      console.log(result)
 
       const userData = {
         name,
