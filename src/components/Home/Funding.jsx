@@ -1,47 +1,66 @@
 import React, { useEffect, useState } from 'react';
+import FundModal from '../Modal/FundModal';
 import useAxiosSecure from '../../hooks/useAxiosSecure';
 
 const Funding = () => {
-    const [funds, setFunds] = useState([]);
-  const axiosSecure = useAxiosSecure(); 
+  const [isOpen, setIsOpen] = useState(false)
+  const [fundings, setFundings] = useState([])
+  const axiosSecure = useAxiosSecure()
+
+
+  const closeModal = () => {
+    setIsOpen(false)
+  }
 
   useEffect(() => {
-    axiosSecure.get('/funds')
-      .then(res => setFunds(res.data))
-      .catch(err => console.error('Funding fetch error:', err));
-  }, [axiosSecure]);
-    return (
-        <div className='mt-12'>
-             <div className="p-6 max-w-5xl mx-auto">
-      <div className="flex justify-between items-center mb-4">
-        <h1 className="text-2xl font-bold">Funding History</h1>
-        <button className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
-          Give Fund
-        </button>
-      </div>
+    try{
+       axiosSecure('/funds').then(res =>{
+        console.log(res.data);
+        setFundings(res.data)
+       })
+    }catch(error){
+      console.log(error.message);
+    }
+  }, [axiosSecure])
 
-      <table className="w-full border shadow-sm rounded-lg overflow-hidden">
-        <thead className="bg-gray-100">
-          <tr>
-            <th className="text-left p-3">Name</th>
-            <th className="text-left p-3">Amount</th>
-            <th className="text-left p-3">Date</th>
-          </tr>
-        </thead>
-        <tbody>
-          {funds.map(fund => (
-            <tr key={fund._id} className="border-t">
-              <td className="p-3">{fund.name}</td>
-              <td className="p-3">${fund.amount}</td>
-              <td className="p-3">{new Date(fund.date).toLocaleDateString()}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+  return (
+    <div>
 
+
+      <div className="p-4 max-w-4xl mx-auto">
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="text-2xl font-semibold">Funding History</h2>
+          <button onClick={() => setIsOpen(true)} className="bg-green-600 text-white px-4 py-2 rounded">Give Fund</button>
+          <FundModal closeModal={closeModal} isOpen={isOpen}></FundModal>
         </div>
-    );
+
+        <table className="w-full border text-sm">
+          <thead className="bg-gray-100">
+            <tr>
+              <th className="border px-4 py-2">Photo</th>
+              <th className="border px-4 py-2">Name</th>
+              <th className="border px-4 py-2">Email</th>
+              <th className="border px-4 py-2">Amount</th>
+              <th className="border px-4 py-2">Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {fundings.map((fund, i) => (
+              <tr key={i}>
+                <td className="border px-4 py-2"><img src={fund.donatorPhoto} alt="" /></td>
+                <td className="border px-4 py-2">{fund.donatorName}</td>
+                <td className="border px-4 py-2">{fund.donatorEmail}</td>
+                <td className="border px-4 py-2">৳{fund.donarAmount}</td>
+                <td className="border px-4 py-2">{new Date(fund.donationDate).toLocaleDateString()}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+      </div>
+    </div>
+  );
 };
 
 export default Funding;
+
