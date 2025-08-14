@@ -50,7 +50,7 @@ const Funding = () => {
                 <td className="border px-4 py-2"><img src={fund.donatorPhoto} alt="" /></td>
                 <td className="border px-4 py-2">{fund.donatorName}</td>
                 <td className="border px-4 py-2">{fund.donatorEmail}</td>
-                <td className="border px-4 py-2">৳{fund.donarAmount}</td>
+                <td className="border px-4 py-2">${fund.donarAmount}</td>
                 <td className="border px-4 py-2">{new Date(fund.donationDate).toLocaleDateString()}</td>
               </tr>
             ))}
