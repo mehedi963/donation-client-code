@@ -7,7 +7,7 @@ const FradSection = () => {
   const { theme } = useContext(ThemeContext); // light or dark
 
   const infoItems = [
-    { icon: <FaTint size={28} className="text-red-500" />, text: 'Blood and Blood Content' },
+    { icon: <FaTint size={20} className="text-red-500" />, text: 'Blood and Blood Content' },
     { icon: <FaTimesCircle size={28} className="text-red-500" />, text: "When You Can't Donate Blood" },
     { icon: <FaHeartbeat size={28} className="text-red-500" />, text: 'Post Blood Donation' },
     { icon: <FaHistory size={28} className="text-red-500" />, text: 'History of Blood Donation' },
@@ -52,7 +52,7 @@ const FradSection = () => {
         key={index}
         className={`absolute flex flex-col items-center justify-center transition transform hover:scale-110`}
         style={{
-          transform: `rotate(${angle}deg) translate(12rem) rotate(-${angle}deg)`,
+          transform: `rotate(${angle}deg) translate(10rem)  rotate(-${angle}deg)`,
         }}
       >
         <div className={`p-3 rounded-full shadow-lg ${theme === 'dark' ? 'bg-red-800' : 'bg-red-50'} flex items-center justify-center`}>
