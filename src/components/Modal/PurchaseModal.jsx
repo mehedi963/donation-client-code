@@ -16,11 +16,11 @@ const PurchaseModal = ({ closeModal, isOpen, donationId, refresh }) => {
       });
 
       if (res.data?.modifiedCount > 0) {
-        toast.success('Donation confirmed!');
+        toast.success('Donation Request confirmed!');
         closeModal();
         refresh?.();
       } else {
-        toast.error('Failed to confirm donation');
+        toast.error('Failed to confirm donation request');
       }
     } catch (err) {
       console.log(err);
@@ -46,7 +46,7 @@ const PurchaseModal = ({ closeModal, isOpen, donationId, refresh }) => {
               as='h3'
               className='text-lg font-medium text-center leading-6 text-gray-900'
             >
-              Confirm Donation
+              Confirm Donation Request
             </DialogTitle>
              <div className='mt-4 space-y-2 text-gray-700'>
               <p><strong>Donor Name:</strong> {user.displayName}</p>

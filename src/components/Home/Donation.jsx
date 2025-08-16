@@ -13,7 +13,7 @@ const Donation = () => {
   }, []);
 
     return (
-        <div className='mt-12 grid grid-cols-1 md:grid-cols-3 '>
+        <div className='grid grid-cols-1 md:grid-cols-3 '>
              {
                 request.map(donation => <DonationPage key={donation._id} donation={donation}></DonationPage>)
              }          
