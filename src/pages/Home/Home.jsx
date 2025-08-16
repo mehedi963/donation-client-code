@@ -2,15 +2,15 @@ import Banner from '../../components/Home/Banner'
 import Contact from '../../components/Home/Contact'
 import HeroSection from '../../components/Home/HeroSection'
 import Plants from '../../components/Home/Plants'
+import InfoSection from '../../components/Leading/InfoSection'
 
 
 
 const Home = () => {
   return (
-    <div>
-     <section className='mt-4.5' >
+    <div>  
        <Banner></Banner>
-     </section>
+       <InfoSection></InfoSection>
      <section >
        <HeroSection></HeroSection>
      </section>

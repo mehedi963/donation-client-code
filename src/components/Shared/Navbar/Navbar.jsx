@@ -1,29 +1,16 @@
 import Container from '../Container'
 import { AiOutlineMenu, AiOutlineMoon, AiOutlineSun } from 'react-icons/ai'
-import { useEffect, useState } from 'react'
+import { useContext,  useState } from 'react'
 import { Link, NavLink } from 'react-router'
 import useAuth from '../../../hooks/useAuth'
 import avatarImg from '../../../assets/images/placeholder.jpg'
 import logo from '../../../assets/images/donation-32.png'
+import { ThemeContext } from '../../../context/ThemeContext'
+
 const Navbar = () => {
   const { user, logOut } = useAuth()
   const [isOpen, setIsOpen] = useState(false)
-  const [theme, setTheme] = useState('light')
-
-  // toggle theme
-  const toggleTheme = () => {
-    const newTheme = theme === 'light' ? 'dark' : 'light'
-    setTheme(newTheme)
-    localStorage.setItem('theme', newTheme)
-    document.documentElement.classList.toggle('dark', newTheme === 'dark')
-  }
-
-  // load theme from localStorage
-  useEffect(() => {
-    const savedTheme = localStorage.getItem('theme') || 'light'
-    setTheme(savedTheme)
-    document.documentElement.classList.toggle('dark', savedTheme === 'dark')
-  }, [])
+  const { theme, toggleTheme } = useContext(ThemeContext);
 
 
   const navLinkStyle = ({ isActive }) =>
@@ -51,7 +38,7 @@ const Navbar = () => {
               </div>
             </Link>
 
-            
+
             <div className='hidden md:flex items-center gap-6'>
               <NavLink to='/donation' className={navLinkStyle}>
                 Donation Requests
@@ -82,23 +69,23 @@ const Navbar = () => {
               {/* Theme toggle */}
               <button
                 onClick={toggleTheme}
-                className='text-white p-2 rounded-full hover:bg-gray-300 dark:hover:bg-gray-700 transition'
+                className="p-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition"
               >
-                {theme === 'light' ? <AiOutlineMoon size={20} /> : <AiOutlineSun size={20} />}
+                {theme === "light" ? <AiOutlineMoon size={20} /> : <AiOutlineSun size={20} />}
               </button>
 
               <div className='hidden md:block'>
 
 
-                      <img
-                        className='rounded-full'
-                        referrerPolicy='no-referrer'
-                        src={user && user.photoURL ? user.photoURL : avatarImg}
-                        alt='profile'
-                        height='30'
-                        width='60'
-                      />
-                    </div>
+                <img
+                  className='rounded-full'
+                  referrerPolicy='no-referrer'
+                  src={user && user.photoURL ? user.photoURL : avatarImg}
+                  alt='profile'
+                  height='30'
+                  width='60'
+                />
+              </div>
 
               <div className='relative '>
                 <div className='flex flex-row items-center gap-3'>
@@ -109,8 +96,8 @@ const Navbar = () => {
                     className={`p-4 md:py-3 md:px-2 border-[1px] border-neutral-200 flex flex-row items-center gap-3  cursor-pointer hover:shadow-sm transition ${theme === 'light' ? '' : 'bg-white'
                       }`}
                   >
-                    <AiOutlineMenu  />
-                    
+                    <AiOutlineMenu />
+
                   </div>
                 </div>
                 {isOpen && (
