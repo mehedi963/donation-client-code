@@ -27,6 +27,7 @@ import BlogsDetails from '../components/Home/BlogsDetails'
 import AdminRoute from '../routes/AdminRoute'
 import Volunteer from '../routes/VolunteerRoute'
 import VolunteerRoute from '../routes/VolunteerRoute'
+import About from '../components/Leading/About'
 
 export const router = createBrowserRouter([
   {
@@ -37,6 +38,10 @@ export const router = createBrowserRouter([
       {
         index : true,
         element: <Home />,
+      },
+      {
+        path: '/about',
+        element: <About></About>,
       },
       {
         path: '/donation',

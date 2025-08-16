@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from "framer-motion";
 import { useContext } from 'react';
 import { ThemeContext } from '../../context/ThemeContext';
+import { Link } from 'react-router';
 const InfoSection = () => {
     const {theme} = useContext(ThemeContext)
      // Determine if dark mode is active
@@ -26,11 +27,11 @@ const InfoSection = () => {
                     className="md:w-1/2 text-center md:text-left"
                 >
                     <h2 className={`text-3xl md:text-4xl font-bold mb-4 ${isDark ? 'text-white' : 'text-gray-900'}`}>
-                        What is Rokto?
+                        What is Blood Donation?
                     </h2>
                     <p className={`text-lg md:text-xl ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
-                        Rokto is an automated blood service that connects blood searchers
-                        with voluntary donors in a moment through SMS. Rokto is always a
+                        Blood Donation is an automated blood service that connects blood searchers
+                        with voluntary donors in a moment through SMS. Blood Donation is always a
                         free service for all.
                     </p>
                     
@@ -44,7 +45,7 @@ const InfoSection = () => {
                     className="md:w-1/2 text-center md:text-left"
                 >
                      <h2 className={`text-3xl md:text-4xl font-bold mb-4 ${isDark ? 'text-white' : 'text-gray-900'}`}>
-                        Why is Rokto?
+                        Why is Blood Donation?
                     </h2>
                     <ul className={`list-disc list-inside text-lg md:text-xl space-y-2 ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
                         <li>100% Automated</li>
@@ -60,9 +61,10 @@ const InfoSection = () => {
                         className={`mt-8 font-semibold py-3 px-8 rounded-lg shadow-lg transition-all duration-300 
                                     ${isDark ? 'bg-red-600 hover:bg-red-700 text-white' : 'bg-red-500 hover:bg-red-600 text-white'}`}
                     >
-                        Learn More
+                       <Link to='/about'> Learn More</Link>
                     </motion.button>
                 </motion.div>
+                
             </div>
 
         </section>

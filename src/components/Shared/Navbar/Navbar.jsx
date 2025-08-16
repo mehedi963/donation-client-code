@@ -40,9 +40,13 @@ const Navbar = () => {
 
 
             <div className='hidden md:flex items-center gap-6'>
+              <NavLink to='/about' className={navLinkStyle}>
+                About Us 
+              </NavLink>
               <NavLink to='/donation' className={navLinkStyle}>
                 Donation Requests
               </NavLink>
+              
               <NavLink to='/blogs' className={navLinkStyle}>
                 Blog
               </NavLink>
