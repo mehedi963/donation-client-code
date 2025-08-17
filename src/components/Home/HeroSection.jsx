@@ -1,27 +1,81 @@
 import Lottie from 'lottie-react';
-import React from 'react';
+import React, { useContext } from 'react';
 import lottie from '../../assets/lotties/blood donner.json'
+import 'aos/dist/aos.css';
+import AOS from 'aos';
+import { motion } from 'framer-motion';
+import { Typewriter } from 'react-simple-typewriter';
 
+import { ThemeContext } from '../../context/ThemeContext';
+
+AOS.init();
 const HeroSection = () => {
+    const {theme} = useContext(ThemeContext); 
+
     return (
+         <section className={`bg-${theme === 'dark' ? 'gray-900' : 'gray-50'} text-${theme === 'dark' ? 'white' : 'gray-900'}`}>
+      <div className="container mx-auto px-6 py-12 lg:py-24 flex flex-col-reverse lg:flex-row items-center justify-between">
         
-            <div className="container flex flex-col justify-center p-6 mx-auto sm:py-12 lg:py-24 lg:flex-row lg:justify-between ">
-                <div className="flex flex-col justify-center p-6 text-center rounded-sm lg:max-w-md xl:max-w-lg lg:text-left">
-                    <h1 className="text-5xl font-bold leading-none sm:text-6xl">Blood 
-                       Donation <span className="dark:text-violet-600"> Stop the drop</span>
-                    </h1>
-                    <p className="mt-6 mb-8 text-lg sm:mb-12">Blood levels can change quickly. Check the levels in your state and help keep Australia’s supply steady by booking a donation.
-                    </p>
-                    <div className="flex flex-col space-y-4 sm:items-center sm:justify-center sm:flex-row sm:space-y-0 sm:space-x-4 lg:justify-start">
-                        <button className='btn btn-secondary' type="button">Check The Level</button>
-                    </div>
-                </div>
-                <div className="flex items-center justify-center p-6 mt-8 lg:mt-0 h-72 sm:h-80 lg:h-96 xl:h-112 2xl:h-128">
-                    <Lottie animationData={lottie} loop={true}></Lottie>
-                </div>
-            </div>
-       
-    );
+        {/* Text Section */}
+        <motion.div
+          data-aos="fade-right"
+          initial={{ opacity: 0, x: -50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 1 }}
+          className="flex flex-col justify-center text-center lg:text-left max-w-lg"
+        >
+          {/* Section Title */}
+          <h3 className={`text-sm font-semibold mb-2 uppercase tracking-widest text-${theme === 'dark' ? 'violet-400' : 'violet-600'}`}>
+            Make a Difference
+          </h3>
+
+          {/* Main Heading */}
+           <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight mb-6">
+            Blood Donation{' '}
+            <span className={`text-${theme === 'dark' ? 'violet-500' : 'violet-600'}`}>
+              <Typewriter
+                words={['Stops the Drop', 'Saves Lives', 'Creates Hope']}
+                loop={0} // Infinite loop: use 0
+                cursor
+                cursorStyle="|"
+                typeSpeed={70}
+                deleteSpeed={50}
+                delaySpeed={2000}
+              />
+            </span>
+          </h1>
+
+          {/* Description */}
+          <p className="text-lg sm:text-xl mb-8">
+            Blood levels can change quickly. Check your local blood supply and help keep Australia’s supply steady by booking a donation today.
+          </p>
+
+          {/* Button */}
+          <div className="flex justify-center lg:justify-start">
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="btn btn-secondary"
+            >
+              Know More
+            </motion.button>
+          </div>
+        </motion.div>
+
+        {/* Lottie Animation Section */}
+        <motion.div
+          data-aos="fade-left"
+          initial={{ opacity: 0, x: 50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+          className="flex justify-center items-center w-full lg:w-1/2 h-72 sm:h-80 lg:h-96 xl:h-112 2xl:h-128 mb-8 lg:mb-0"
+        >
+          <Lottie animationData={lottie} loop={true} />
+        </motion.div>
+
+      </div>
+    </section>
+  );
 };
 
 export default HeroSection;

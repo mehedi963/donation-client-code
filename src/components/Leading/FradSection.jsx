@@ -7,9 +7,9 @@ const FradSection = () => {
   const { theme } = useContext(ThemeContext); // light or dark
 
   const infoItems = [
-    { icon: <FaTint size={20} className="text-red-500" />, text: 'Blood and Blood Content' },
+    { icon: <FaTint size={28} className="text-red-500" />, text: ' Blood Content' },
     { icon: <FaTimesCircle size={28} className="text-red-500" />, text: "When You Can't Donate Blood" },
-    { icon: <FaHeartbeat size={28} className="text-red-500" />, text: 'Post Blood Donation' },
+    { icon: <FaHeartbeat size={28} className="text-red-500" />, text: ' Blood Donation' },
     { icon: <FaHistory size={28} className="text-red-500" />, text: 'History of Blood Donation' },
   ];
 
