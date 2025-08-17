@@ -13,10 +13,10 @@ const Statistics = () => {
         initial={{ opacity: 0, y: -30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="relative flex flex-col justify-center rounded-2xl bg-gradient-to-r from-amber-100 to-pink-200 shadow-xl"
+        className="relative flex flex-col justify-center rounded-2xl bg-gray-100 shadow-xl"
       >
         {/* Icon */}
-        <div className="absolute -top-6 left-6 grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-tr from-pink-600 to-pink-400 shadow-lg shadow-pink-500/40">
+        <div className="absolute -top-6 left-6 grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-tl from-amber-100 to-pink-200 shadow-lg shadow-pink-500/40">
           <BsFillHouseDoorFill className="w-7 h-7 text-white" />
         </div>
 

@@ -43,10 +43,11 @@ const AllUsers = () => {
 
   return (
     <div className="p-6">
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-2xl font-bold">All Users</h2>
+      {/* Header */}
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+        <h2 className="text-2xl md:text-3xl font-bold text-gray-800">All Users</h2>
         <select
-          className="border px-3 py-1 rounded"
+          className="border border-gray-300 px-3 py-1 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400"
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
         >
@@ -56,50 +57,60 @@ const AllUsers = () => {
         </select>
       </div>
 
+      {/* Table */}
       {isLoading ? (
-        <p>Loading users...</p>
+        <p className="text-center text-gray-500">Loading users...</p>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full border text-left">
+        <div className="overflow-x-auto rounded-lg shadow-sm border border-gray-200">
+          <table className="w-full table-auto border-collapse text-left">
             <thead>
               <tr className="bg-gray-100">
-                <th className="p-2">Avatar</th>
-                <th className="p-2">Name</th>
-                <th className="p-2">Email</th>
-                <th className="p-2">Role</th>
-                <th className="p-2">Status</th>
-                <th className="p-2">Actions</th>
+                <th className="p-3 text-gray-600">Avatar</th>
+                <th className="p-3 text-gray-600">Name</th>
+                <th className="p-3 text-gray-600">Email</th>
+                <th className="p-3 text-gray-600">Role</th>
+                <th className="p-3 text-gray-600">Status</th>
+                <th className="p-3 text-gray-600">Actions</th>
               </tr>
             </thead>
             <tbody>
+              {users.length === 0 && (
+                <tr>
+                  <td colSpan={6} className="p-6 text-center text-gray-500">
+                    No users found.
+                  </td>
+                </tr>
+              )}
               {users.map((user) => (
-                <tr key={user._id} className="border-t">
-                  <td className="p-2">
+                <tr key={user._id} className="border-t hover:bg-gray-50 transition-colors">
+                  <td className="p-3">
                     <img
                       src={user?.image}
                       alt="avatar"
-                      className="w-10 h-10 rounded-full"
+                      className="w-10 h-10 rounded-full object-cover"
                     />
                   </td>
-                  <td className="p-2">{user.name}</td>
-                  <td className="p-2">{user.email}</td>
-                  <td className="p-2 capitalize">{user.role}</td>
-                  <td className="p-2 capitalize">{user.status}</td>
-                  <td className="p-2 relative">
+                  <td className="p-3 font-medium text-gray-700">{user.name}</td>
+                  <td className="p-3 text-gray-600">{user.email}</td>
+                  <td className="p-3 capitalize text-gray-700">{user.role}</td>
+                  <td className="p-3 capitalize text-gray-700">{user.status}</td>
+                  <td className="p-3 relative">
                     <div className="dropdown dropdown-left">
-                      <button tabIndex={0} className="btn btn-sm btn-outline">
+                      <button
+                        tabIndex={0}
+                        className="btn btn-sm btn-outline border-gray-300 hover:bg-gray-100 transition-colors"
+                      >
                         <FiMoreVertical />
                       </button>
                       <ul
                         tabIndex={0}
-                        className="dropdown-content menu p-2 shadow bg-base-100 rounded-box w-48 z-10"
+                        className="dropdown-content menu p-2 shadow-lg bg-white rounded-md w-48 z-10 border border-gray-200"
                       >
                         {user.status === 'active' && (
                           <li>
                             <button
-                              onClick={() =>
-                                handleStatusUpdate(user._id, 'blocked')
-                              }
+                              onClick={() => handleStatusUpdate(user._id, 'blocked')}
+                              className="hover:bg-red-100 rounded"
                             >
                               Block
                             </button>
@@ -108,9 +119,8 @@ const AllUsers = () => {
                         {user.status === 'blocked' && (
                           <li>
                             <button
-                              onClick={() =>
-                                handleStatusUpdate(user._id, 'active')
-                              }
+                              onClick={() => handleStatusUpdate(user._id, 'active')}
+                              className="hover:bg-green-100 rounded"
                             >
                               Unblock
                             </button>
@@ -119,9 +129,8 @@ const AllUsers = () => {
                         {user.role !== 'volunteer' && (
                           <li>
                             <button
-                              onClick={() =>
-                                handleRoleUpdate(user._id, 'volunteer')
-                              }
+                              onClick={() => handleRoleUpdate(user._id, 'volunteer')}
+                              className="hover:bg-blue-100 rounded"
                             >
                               Make Volunteer
                             </button>
@@ -131,6 +140,7 @@ const AllUsers = () => {
                           <li>
                             <button
                               onClick={() => handleRoleUpdate(user._id, 'admin')}
+                              className="hover:bg-yellow-100 rounded"
                             >
                               Make Admin
                             </button>
@@ -141,13 +151,6 @@ const AllUsers = () => {
                   </td>
                 </tr>
               ))}
-              {users.length === 0 && (
-                <tr>
-                  <td colSpan={6} className="p-4 text-center text-gray-500">
-                    No users found.
-                  </td>
-                </tr>
-              )}
             </tbody>
           </table>
         </div>
@@ -155,6 +158,7 @@ const AllUsers = () => {
     </div>
   );
 };
+
 
 export default AllUsers;
 
