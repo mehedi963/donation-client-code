@@ -1,4 +1,7 @@
 import axios from "axios"
+import districtsData from '../../public/data/districsData.json';
+import upazilasData from '../../public/data/upazilaData.json';
+
 
 //uploade image & return image url
 export const imageUpload = async imageData =>{
@@ -15,3 +18,15 @@ export const saveUserDB = async user =>{
   const {data} = await axios.post(`${import.meta.env.VITE_API_URL}/user`, user)
   console.log(data);
 }
+
+
+// ✅ Get all districts
+export const getAllDistricts = () => {
+  return districtsData || [];
+};
+
+// ✅ Get upazilas by district name
+export const getUpazilasByDistrict = (districtName) => {
+  if (!districtName) return [];
+  return upazilasData.filter((u) => u.district === districtName);
+};
