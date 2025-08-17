@@ -5,6 +5,7 @@ import Plants from '../../components/Home/Plants'
 import DonationCarousel from '../../components/Leading/DonationCarousel'
 import FradSection from '../../components/Leading/FradSection'
 import InfoSection from '../../components/Leading/InfoSection'
+import StatusSection from '../../components/Leading/StatusSection'
 
 
 
@@ -17,6 +18,7 @@ const Home = () => {
        <HeroSection></HeroSection>
      </section>
        <DonationCarousel></DonationCarousel>
+       <StatusSection></StatusSection>
        <FradSection></FradSection>
      <Contact></Contact>
       
