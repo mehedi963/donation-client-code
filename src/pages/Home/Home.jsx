@@ -6,6 +6,7 @@ import DonationCarousel from '../../components/Leading/DonationCarousel'
 import FradSection from '../../components/Leading/FradSection'
 import InfoSection from '../../components/Leading/InfoSection'
 import StatusSection from '../../components/Leading/StatusSection'
+import TestimonialSection from '../../components/Leading/TestimonialSection'
 
 
 
@@ -15,10 +16,11 @@ const Home = () => {
        <Banner></Banner>
        <InfoSection></InfoSection>
        <StatusSection></StatusSection>
+       <DonationCarousel></DonationCarousel>
      <section >
        <HeroSection></HeroSection>
      </section>
-       <DonationCarousel></DonationCarousel>
+       <TestimonialSection></TestimonialSection>
        <FradSection></FradSection>
      <Contact></Contact>
       
