@@ -44,7 +44,7 @@ const StatusSection = () => {
   return (
     <section
       className={`py-16 transition-colors duration-500 ${
-        theme === "dark" ? "bg-gray-900" : "bg-red-50"
+        theme === "dark" ? "bg-gray-900" : "bg-red-100"
       }`}
     >
       <div className="max-w-6xl mx-auto px-6 text-center">
