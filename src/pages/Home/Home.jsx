@@ -14,11 +14,11 @@ const Home = () => {
     <div>  
        <Banner></Banner>
        <InfoSection></InfoSection>
+       <StatusSection></StatusSection>
      <section >
        <HeroSection></HeroSection>
      </section>
        <DonationCarousel></DonationCarousel>
-       <StatusSection></StatusSection>
        <FradSection></FradSection>
      <Contact></Contact>
       
