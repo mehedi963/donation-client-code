@@ -14,7 +14,7 @@ const FradSection = () => {
   ];
 
   return (
-    <div className={`flex flex-col md:flex-row items-center justify-between p-10 md:p-16 gap-10 transition-colors duration-500 ${theme === 'dark' ? 'bg-gray-600 text-white' : 'bg-[#EBE9DF] text-gray-900'}`}>
+    <div className={`flex flex-col md:flex-row items-center justify-between p-10 md:p-16 gap-10 transition-colors duration-500 ${theme === 'dark' ? 'bg-gray-600 text-white' : 'bg-gray-50 text-gray-900'}`}>
       
       {/* Left Side: Heading + Buttons */}
       <div className="flex flex-col items-start md:w-1/2 space-y-6">

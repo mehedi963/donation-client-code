@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import { Typewriter } from 'react-simple-typewriter';
 
 import { ThemeContext } from '../../context/ThemeContext';
+import { Link } from 'react-router';
 
 AOS.init();
 const HeroSection = () => {
@@ -55,9 +56,9 @@ const HeroSection = () => {
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="btn btn-secondary"
+              className="px-4 py-2.5 border rounded-2xl bg-red-500 hover:bg-red-600 text-white"
             >
-              Know More
+             <Link to='/about'  > Know More</Link>
             </motion.button>
           </div>
         </motion.div>
