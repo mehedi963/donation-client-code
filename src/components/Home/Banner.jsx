@@ -13,7 +13,7 @@ const Banner = () => {
 
   return (
     <section
-      className="relative h-[60vh] md:h-[70vh] flex items-center justify-center text-center bg-cover bg-center"
+      className="relative h-[60vh] md:h-[80vh] flex items-center justify-center text-center bg-cover bg-center"
       style={{
         backgroundImage: theme === "dark"
           ? `url(${img})`

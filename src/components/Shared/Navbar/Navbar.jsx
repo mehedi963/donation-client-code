@@ -78,9 +78,20 @@ const Navbar = () => {
                 {theme === "light" ? <AiOutlineMoon size={20} /> : <AiOutlineSun size={20} />}
               </button>
 
-              <div className='hidden md:block'>
+              
 
-
+              <div className='relative '>
+                <div className='flex flex-row items-center gap-3'>
+                  <div
+                    onClick={() => setIsOpen(!isOpen)}
+                    className={`b;ock md:hidden p-4 md:py-3 md:px-2  flex flex-row items-center gap-3  cursor-pointer hover:shadow-sm transition ${theme === 'light' ? '' : 'bg-white'
+                      }`}
+                  >
+                    <AiOutlineMenu />
+                  </div>
+                      <div
+                      onClick={() => setIsOpen(!isOpen)}
+                      className='hidden md:block'>
                 <img
                   className='rounded-full'
                   referrerPolicy='no-referrer'
@@ -90,19 +101,6 @@ const Navbar = () => {
                   width='60'
                 />
               </div>
-
-              <div className='relative '>
-                <div className='flex flex-row items-center gap-3'>
-
-
-                  <div
-                    onClick={() => setIsOpen(!isOpen)}
-                    className={`p-4 md:py-3 md:px-2 border-[1px] border-neutral-200 flex flex-row items-center gap-3  cursor-pointer hover:shadow-sm transition ${theme === 'light' ? '' : 'bg-white'
-                      }`}
-                  >
-                    <AiOutlineMenu />
-
-                  </div>
                 </div>
                 {isOpen && (
                   <div className={`absolute rounded-xl shadow-md w-[40vw] md:w-[10vw]  ${theme === 'light' ? 'bg-white text-gray-800' : 'bg-gray-800 text-gray-100'
