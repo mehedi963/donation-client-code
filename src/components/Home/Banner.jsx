@@ -1,6 +1,6 @@
 import img from '../../assets/images/madison.jpg'
 import img2 from '../../assets/images/lena.jpg'
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Typewriter } from "react-simple-typewriter";
 import { useContext } from "react";
@@ -49,10 +49,9 @@ const Banner = () => {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => navigate("/signup")}
             className="bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-6 rounded-lg shadow-lg transition"
           >
-            Join as a Donor
+            <Link to='/dashboard/create-donation-requests'>Join as a Donor</Link>
           </motion.button>
 
           <motion.button
@@ -61,7 +60,7 @@ const Banner = () => {
             onClick={() => navigate("/search-donors")}
             className="bg-white border-2 border-red-600 hover:bg-red-100 text-red-600 font-semibold py-3 px-6 rounded-lg shadow-lg transition"
           >
-            Search Donors
+            <Link to='/search-donors'>Search Donors</Link>
           </motion.button>
         </div>
       </motion.div>

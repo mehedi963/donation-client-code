@@ -1,4 +1,4 @@
-import { Facebook, Twitter, Youtube, Instagram, Mail, Phone, MapPin, Heart } from "lucide-react";
+import { Facebook, Twitter, Youtube, Instagram, Mail, Phone, MapPin, Heart, Linkedin } from "lucide-react";
 import { useContext } from "react";
 import { ThemeContext } from "../../../context/ThemeContext";
 
@@ -26,11 +26,11 @@ const Footer = () => {
             with people in urgent need. Save lives, one drop at a time. ❤️
           </p>
           <div className="flex gap-4 mt-5">
-            <a href="#" className={`p-2 rounded-full transition ${hoverBg}`}>
+            <a href="https://www.facebook.com/share/178skjPVpZ/" className={`p-2 rounded-full transition ${hoverBg}`}>
               <Facebook size={18} className={textColor} />
             </a>
-            <a href="#" className={`p-2 rounded-full transition ${hoverBg}`}>
-              <Twitter size={18} className={textColor} />
+            <a href="https://www.linkedin.com/in/mehedi735/" className={`p-2 rounded-full transition ${hoverBg}`}>
+              <Linkedin size={18} className={textColor} />
             </a>
             <a href="#" className={`p-2 rounded-full transition ${hoverBg}`}>
               <Instagram size={18} className={textColor} />
@@ -42,7 +42,7 @@ const Footer = () => {
         </div>
 
         {/* Quick Links */}
-        <div>
+        <div className="md:flex flex-col items-center">
           <h3 className={`text-xl font-semibold mb-4 ${textColor}`}>Quick Links</h3>
           <ul className="space-y-3">
             <li><a href="/" className={`hover:underline ${textColor}`}>🏠 Home</a></li>
